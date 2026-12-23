@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Distrito Sans';
+  src: url('/assets/fuentes/DistritoSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/assets/fuentes/Outfit-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Colores y fuentes de marca: en Tailwind se usan como bg-azul, text-oro, font-titulo, etc. */
+@theme {
+  --color-azul: #20335f;
+  --color-azul-2: #18284b;
+  --color-azul-3: #2b4176;
+  --color-oro: #dfac44;
+  --color-oro-claro: #e9bb5c;
+  --color-crema: #f5e5c9;
+  --color-tinta: #1b2440;
+  --color-gris: #6b7390;
+  --color-borde: #dde1ec;
+  --color-fondo: #f4f5f9;
+  --color-campo: #fbfbfd;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-titulo: 'Distrito Sans', 'Outfit', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-tinta);
+  background: var(--color-fondo);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-titulo); font-weight: 700; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+input[type='range'] { width: 100%; accent-color: var(--color-azul); }

@@ -1,0 +1,241 @@
+{
+ "elementos": [
+  {
+   "id": "estrella8-gruesa",
+   "nombre": "Estrella 8 puntas",
+   "grupo": "estrellas",
+   "capas": 1,
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "id": "estrella8-delgada",
+   "nombre": "Estrella 8 puntas delgada",
+   "grupo": "estrellas",
+   "capas": 1,
+   "w": 1385,
+   "h": 1400
+  },
+  {
+   "id": "estrella4-curva",
+   "nombre": "Estrella 4 puntas curva",
+   "grupo": "estrellas",
+   "capas": 1,
+   "w": 1385,
+   "h": 1400
+  },
+  {
+   "id": "estrella4-recta",
+   "nombre": "Estrella 4 puntas",
+   "grupo": "estrellas",
+   "capas": 1,
+   "w": 1399,
+   "h": 1400
+  },
+  {
+   "id": "cruz-curva",
+   "nombre": "Cruz curva",
+   "grupo": "formas",
+   "capas": 1,
+   "w": 1400,
+   "h": 1368
+  },
+  {
+   "id": "forma-recortada",
+   "nombre": "Forma recortada",
+   "grupo": "formas",
+   "capas": 1,
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "id": "forma-esquina",
+   "nombre": "Forma esquina",
+   "grupo": "formas",
+   "capas": 1,
+   "w": 1292,
+   "h": 1400
+  },
+  {
+   "id": "trapecio",
+   "nombre": "Trapecio",
+   "grupo": "formas",
+   "capas": 1,
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "id": "flor",
+   "nombre": "Flor",
+   "grupo": "flores",
+   "capas": 2,
+   "w": 1400,
+   "h": 1400,
+   "secundario": "fijo",
+   "colorFijo": "#f0e0c8"
+  },
+  {
+   "id": "flor-4-petalos",
+   "nombre": "Flor 4 pétalos",
+   "grupo": "flores",
+   "capas": 1,
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "id": "agave",
+   "nombre": "Agave",
+   "grupo": "flores",
+   "capas": 1,
+   "w": 1400,
+   "h": 960
+  },
+  {
+   "id": "motivo-floral",
+   "nombre": "Motivo floral",
+   "grupo": "flores",
+   "capas": 1,
+   "w": 1400,
+   "h": 525
+  },
+  {
+   "id": "arco",
+   "nombre": "Arco",
+   "grupo": "arcos",
+   "capas": 2,
+   "w": 1197,
+   "h": 1400,
+   "secundario": "paleta",
+   "colorFijo": "#2060c0"
+  },
+  {
+   "id": "cuarto-circulo",
+   "nombre": "Cuarto de círculo",
+   "grupo": "arcos",
+   "capas": 1,
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "id": "medio-circulo",
+   "nombre": "Medio círculo",
+   "grupo": "arcos",
+   "capas": 1,
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "id": "piramide",
+   "nombre": "Pirámide",
+   "grupo": "arcos",
+   "capas": 1,
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "id": "banderin",
+   "nombre": "Banderín",
+   "grupo": "papel",
+   "capas": 1,
+   "w": 1273,
+   "h": 1400
+  },
+  {
+   "id": "fleco",
+   "nombre": "Papel picado fleco",
+   "grupo": "papel",
+   "capas": 1,
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "id": "ondas",
+   "nombre": "Papel picado ondas",
+   "grupo": "papel",
+   "capas": 1,
+   "w": 1400,
+   "h": 1167
+  }
+ ],
+ "patrones": [
+  {
+   "capas": 1,
+   "id": "celosia-ornamental",
+   "nombre": "Celosía ornamental",
+   "w": 1600,
+   "h": 320
+  },
+  {
+   "capas": 1,
+   "id": "celosia",
+   "nombre": "Celosía",
+   "w": 1600,
+   "h": 337
+  },
+  {
+   "capas": 1,
+   "id": "rayas",
+   "nombre": "Rayas",
+   "w": 1600,
+   "h": 288
+  },
+  {
+   "capas": 2,
+   "id": "zigzag",
+   "nombre": "Zigzag",
+   "w": 1600,
+   "h": 400
+  },
+  {
+   "capas": 0,
+   "id": "guirnalda",
+   "nombre": "Guirnalda de triángulos",
+   "w": 1600,
+   "h": 500
+  },
+  {
+   "capas": 0,
+   "id": "arcos-triple",
+   "nombre": "Arcos",
+   "w": 1600,
+   "h": 622
+  }
+ ],
+ "logos": [
+  {
+   "id": "occ-horizontal",
+   "nombre": "OCC. horizontal",
+   "capas": 2,
+   "w": 1200,
+   "h": 408
+  },
+  {
+   "id": "occ-vertical",
+   "nombre": "OCC. vertical",
+   "capas": 2,
+   "w": 1200,
+   "h": 849
+  },
+  {
+   "id": "occidente",
+   "nombre": "Occidente",
+   "capas": 2,
+   "w": 1200,
+   "h": 312
+  },
+  {
+   "id": "distrito-occidente",
+   "nombre": "Distrito Occidente",
+   "capas": 2,
+   "w": 1200,
+   "h": 190
+  },
+  {
+   "id": "paloma",
+   "nombre": "Paloma",
+   "capas": 1,
+   "w": 1200,
+   "h": 969
+  }
+ ]
+}
