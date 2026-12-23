@@ -18,6 +18,7 @@ vite.config.ts                   Configuración (React + Tailwind, puerto 8000)
 public/assets/                   Se sirve tal cual en /assets/
   elementos/  logos/             Máscaras PNG blancas recoloreables (GENERADO)
   fuentes/                       DistritoSans-Bold.ttf, Outfit-Variable.ttf
+functions/_middleware.ts         Contraseña compartida del sitio (Cloudflare Pages; se cambia con el secreto CLAVE)
 public/_redirects                Hace que /versiculos funcione al recargar en Netlify/Cloudflare
 src/main.tsx, App.tsx            Arranque y rutas
 src/index.css                    Tailwind + fuentes + colores de marca (bg-azul, text-oro, font-titulo…)
