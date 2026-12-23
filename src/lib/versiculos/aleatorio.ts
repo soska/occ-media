@@ -1,7 +1,7 @@
 import { RECURSOS } from '../../datos/recursos';
 import * as paleta from '../paleta';
 import type { Estado } from './tipos';
-import { azar, barajar, contraste, elegir, igual, luminancia } from './utiles';
+import { azar, barajar, contraste, elegir, igual, luminancia } from '../utiles';
 
 /**
  * Elige fondo y colores cuidando el contraste (WCAG: texto ≥ 4.5).

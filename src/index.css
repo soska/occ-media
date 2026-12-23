@@ -30,14 +30,17 @@
   --font-titulo: 'Distrito Sans', 'Outfit', sans-serif;
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  color: var(--color-tinta);
-  background: var(--color-fondo);
-  -webkit-font-smoothing: antialiased;
+/* Estilos base: van en @layer base para que las clases de Tailwind (text-white, etc.) les ganen */
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-tinta);
+    background: var(--color-fondo);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-titulo); font-weight: 700; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  input[type='range'] { width: 100%; accent-color: var(--color-azul); }
 }
-h1, h2, h3 { font-family: var(--font-titulo); font-weight: 700; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
-input[type='range'] { width: 100%; accent-color: var(--color-azul); }

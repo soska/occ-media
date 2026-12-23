@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import Aviva26 from './paginas/Aviva26';
 import Portada from './paginas/Portada';
 import Versiculos from './paginas/Versiculos';
 
@@ -9,6 +10,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Portada />} />
       <Route path="/versiculos" element={<Versiculos />} />
+      <Route path="/aviva26" element={<Aviva26 />} />
       <Route path="*" element={<Portada />} />
     </Routes>
   );

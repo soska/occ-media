@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import * as paleta from '../../lib/paleta';
-import type { CampoColor } from '../../lib/versiculos/tipos';
-import { contraste, elegir, igual } from '../../lib/versiculos/utiles';
+import * as paleta from '../lib/paleta';
+import type { CampoColor } from '../lib/tipos';
+import { contraste, elegir, igual } from '../lib/utiles';
 import { Boton } from './controles';
 
 export interface SelectorAbierto {

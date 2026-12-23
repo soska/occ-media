@@ -1,4 +1,4 @@
-import { RECURSOS, BASE_ASSETS } from '../../datos/recursos';
+import { RECURSOS, BASE_ASSETS } from '../datos/recursos';
 import type { Elemento, Logo, Patron } from './tipos';
 
 // ---------- Rutas de las capas de cada recurso ----------

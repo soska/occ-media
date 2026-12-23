@@ -1,5 +1,5 @@
-import { nombreDeColor } from '../../lib/paleta';
-import type { CampoColor } from '../../lib/versiculos/tipos';
+import { nombreDeColor } from '../lib/paleta';
+import type { CampoColor } from '../lib/tipos';
 
 interface Props {
   campo: CampoColor;

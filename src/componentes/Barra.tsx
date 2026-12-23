@@ -14,6 +14,7 @@ export default function Barra({ titulo = 'Herramientas de diseño' }: { titulo?:
       <nav className="ml-auto flex gap-[18px] text-[15px] max-[860px]:hidden">
         <NavLink to="/" end className={enlace}>Inicio</NavLink>
         <NavLink to="/versiculos" className={enlace}>Versículos</NavLink>
+        <NavLink to="/aviva26" className={enlace}>Aviva 26</NavLink>
       </nav>
     </header>
   );

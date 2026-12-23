@@ -1,4 +1,4 @@
-import type { Tamano } from '../lib/versiculos/tipos';
+import type { Tamano } from '../lib/tipos';
 
 // Para agregar una red social, añade una entrada aquí.
 export const TAMANOS: Tamano[] = [

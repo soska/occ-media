@@ -1,30 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
-import { TAMANOS } from '../../datos/tamanos';
-import { dibujar } from '../../lib/versiculos/dibujar';
-import { descargarTamano, descargarTodos } from '../../lib/versiculos/exportar';
-import type { Estado, Tamano } from '../../lib/versiculos/tipos';
+import { TAMANOS } from '../datos/tamanos';
+import { descargarTamano, descargarTodos, type FuncionDibujar } from '../lib/exportar';
+import type { Tamano } from '../lib/tipos';
 import { Boton } from './controles';
 
 interface Props {
-  estado: Estado;
-  cambiar: (parcial: Partial<Estado>) => void;
+  /** Pinta el diseño. Debe cambiar de identidad solo cuando cambia el diseño (usa useCallback). */
+  dibujar: FuncionDibujar;
+  tamanoId: string;
+  onTamano: (id: string) => void;
+  formato: 'png' | 'jpg';
+  onFormato: (f: 'png' | 'jpg') => void;
+  resolucion: '1' | '2';
+  onResolucion: (r: '1' | '2') => void;
+  /** Inicio del nombre de los archivos exportados */
+  nombreBase: string;
   /** false mientras se cargan las imágenes y fuentes */
   listo: boolean;
 }
 
 const selectMini = 'rounded-lg border border-borde bg-white px-2 py-1.5 text-sm text-tinta';
 
-export default function VistaPrevia({ estado, cambiar, listo }: Props) {
-  const tamano = TAMANOS.find((t) => t.id === estado.tamano) ?? TAMANOS[0];
+export default function VistaPrevia({ dibujar, tamanoId, onTamano, formato, onFormato, resolucion, onResolucion, nombreBase, listo }: Props) {
+  const tamano = TAMANOS.find((t) => t.id === tamanoId) ?? TAMANOS[0];
+  const opciones = { dibujar, formato, resolucion, nombreBase };
   const [ocupado, setOcupado] = useState<'uno' | 'todos' | null>(null);
 
   // Lienzo principal: se redibuja (una vez por cuadro) cada vez que cambia el diseño
   const lienzo = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (!listo || !lienzo.current) return;
-    const id = requestAnimationFrame(() => dibujar(estado, lienzo.current!, tamano.w, tamano.h));
+    const id = requestAnimationFrame(() => dibujar(lienzo.current!, tamano.w, tamano.h, tamano.id));
     return () => cancelAnimationFrame(id);
-  }, [estado, tamano, listo]);
+  }, [dibujar, tamano, listo]);
 
   // Miniaturas: se redibujan con una pequeña pausa para no frenar los controles
   const minis = useRef<Record<string, HTMLCanvasElement | null>>({});
@@ -35,17 +43,17 @@ export default function VistaPrevia({ estado, cambiar, listo }: Props) {
         const c = minis.current[t.id];
         if (!c) continue;
         const k = 260 / Math.max(t.w, t.h);
-        dibujar(estado, c, Math.round(t.w * k), Math.round(t.h * k));
+        dibujar(c, Math.round(t.w * k), Math.round(t.h * k), t.id);
       }
     }, 180);
     return () => clearTimeout(id);
-  }, [estado, listo]);
+  }, [dibujar, listo]);
 
   async function exportar(tipo: 'uno' | 'todos') {
     setOcupado(tipo);
     try {
-      if (tipo === 'uno') await descargarTamano(estado, tamano);
-      else await descargarTodos(estado, TAMANOS);
+      if (tipo === 'uno') await descargarTamano(opciones, tamano);
+      else await descargarTodos(opciones, TAMANOS);
     } catch (e) {
       console.error(e);
       alert('No se pudo exportar la imagen. Si abriste el archivo directamente desde tu computadora, usa el sitio publicado o un servidor local (ver LEEME.md).');
@@ -55,7 +63,7 @@ export default function VistaPrevia({ estado, cambiar, listo }: Props) {
   }
 
   const elegirTamano = (t: Tamano, subir = false) => {
-    cambiar({ tamano: t.id });
+    onTamano(t.id);
     if (subir) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -94,14 +102,14 @@ export default function VistaPrevia({ estado, cambiar, listo }: Props) {
         </div>
         <label className="flex flex-col gap-0.5 text-xs text-gris">
           Formato
-          <select className={selectMini} value={estado.formato} onChange={(e) => cambiar({ formato: e.target.value as Estado['formato'] })}>
+          <select className={selectMini} value={formato} onChange={(e) => onFormato(e.target.value as 'png' | 'jpg')}>
             <option value="png">PNG</option>
             <option value="jpg">JPG</option>
           </select>
         </label>
         <label className="flex flex-col gap-0.5 text-xs text-gris">
           Resolución
-          <select className={selectMini} value={estado.resolucion} onChange={(e) => cambiar({ resolucion: e.target.value as Estado['resolucion'] })}>
+          <select className={selectMini} value={resolucion} onChange={(e) => onResolucion(e.target.value as '1' | '2')}>
             <option value="1">Normal</option>
             <option value="2">Doble (2×)</option>
           </select>

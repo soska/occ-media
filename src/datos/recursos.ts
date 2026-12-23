@@ -1,5 +1,5 @@
 import datos from './recursos.json';
-import type { Recursos } from '../lib/versiculos/tipos';
+import type { Recursos } from '../lib/tipos';
 
 // recursos.json lo genera scripts/preparar-recursos.py; aquí solo le ponemos tipos.
 export const RECURSOS = datos as Recursos;

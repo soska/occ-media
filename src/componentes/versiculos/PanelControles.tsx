@@ -1,21 +1,21 @@
 import { useState } from 'react';
 import { BASE_ASSETS, RECURSOS } from '../../datos/recursos';
+import { VERSIONES } from '../../datos/versiones';
 import * as paleta from '../../lib/paleta';
 import { coloresAlAzar, nuevaSemilla, todoAlAzar } from '../../lib/versiculos/aleatorio';
-import type { CampoColor, Estado } from '../../lib/versiculos/tipos';
-import { igual } from '../../lib/versiculos/utiles';
+import type { CampoColor } from '../../lib/tipos';
+import type { Estado } from '../../lib/versiculos/tipos';
+import { igual } from '../../lib/utiles';
 import Mascara from '../Mascara';
-import CampoDeColor from './CampoDeColor';
-import { AreaTexto, Boton, Campo, Check, Rango, Seccion, Segmentado, Texto } from './controles';
-import SelectorColor, { type SelectorAbierto } from './SelectorColor';
+import CampoDeColor from '../CampoDeColor';
+import { AreaTexto, Boton, Campo, Check, Rango, Seccion, Segmentado, Texto } from '../controles';
+import SelectorColor, { type SelectorAbierto } from '../SelectorColor';
 
 interface Props {
   estado: Estado;
   cambiar: (parcial: Partial<Estado>) => void;
   restablecer: () => void;
 }
-
-const VERSIONES = ['RVR1960', 'NVI', 'NTV', 'DHH', 'LBLA', 'TLA', 'PDT', 'RVC', 'BLP'];
 
 /** Casilla de elemento/patrón/logo seleccionable */
 const opcion = (activa: boolean, extra = '') =>

@@ -22,16 +22,23 @@ public/_redirects                Hace que /versiculos funcione al recargar en Ne
 src/main.tsx, App.tsx            Arranque y rutas
 src/index.css                    Tailwind + fuentes + colores de marca (bg-azul, text-oro, font-titulo…)
 src/paginas/Portada.tsx          Portada: una tarjeta por herramienta
-src/paginas/Versiculos.tsx       Página del generador: guarda el estado y junta panel + vista previa
-src/componentes/Barra.tsx        Barra superior
-src/componentes/Mascara.tsx      Pinta una máscara PNG de un color (para vistas en pantalla)
-src/componentes/versiculos/      Panel de controles, selector de color, vista previa y exportación
+src/paginas/Versiculos.tsx       Generador de versículos: guarda el estado y junta panel + vista previa
+src/paginas/Aviva26.tsx          Herramienta Aviva 26 (misma idea, posiciones fijas desde un JSON)
+src/componentes/                 Compartidos: Barra, Mascara, VistaPrevia (lienzo, tamaños, exportar),
+                                 SelectorColor, CampoDeColor, controles (campos, rangos, botones)
+src/componentes/versiculos/      Panel de controles de versículos
+src/componentes/aviva26/         Panel de controles de Aviva 26
 src/datos/recursos.json          Lista de elementos, patrones y logos (GENERADO)
 src/datos/recursos.ts            Le pone tipos a recursos.json
 src/datos/tamanos.ts             Tamaños de redes sociales
+src/datos/aviva26.json           Diseño base de Aviva 26 (EDITABLE A MANO: posiciones de logos y texto)
+src/datos/aviva26.ts             Le pone tipos al JSON y aplica los ajustes por tamaño
 src/lib/paleta.ts                Paleta oficial
 src/lib/zip.ts                   Creador de .zip sin compresión ni dependencias
-src/lib/versiculos/              Lógica pura del generador (sin React)
+src/lib/imagenes.ts, texto.ts    Carga de imágenes/fuentes, recoloreo, partir líneas (compartidos)
+src/lib/exportar.ts, utiles.ts   Exportar PNG/JPG/.zip y utilidades (compartidos)
+src/lib/versiculos/              Lógica pura del generador de versículos (sin React)
+src/lib/aviva26/                 Lógica pura de Aviva 26 (sin React)
 scripts/preparar-recursos.py     Genera los archivos marcados GENERADO desde el branding kit
 ```
 
@@ -46,10 +53,20 @@ scripts/preparar-recursos.py     Genera los archivos marcados GENERADO desde el 
 - **Tamaños:** `src/datos/tamanos.ts`. Para agregar una red social, añade una entrada.
 - **Exportar:** `exportar.ts`. PNG/JPG, 1× o 2×, uno o todos en .zip.
 
+## Aviva 26 (src/lib/aviva26, src/datos/aviva26.json)
+
+- Es determinista: sin azar, sin elementos gráficos. Dos logos (por ahora ambos "occidente") y un bloque de texto.
+- **El diseño base está en `src/datos/aviva26.json`**, en porcentajes del lienzo (`x`, `ancho` sobre el ancho; `y`, `alto` sobre el alto) con puntos de ancla (`anclaX`, `anclaY`). El archivo tiene un campo `_ayuda` que explica cada valor. Para mover algo, se edita ese JSON, no el código.
+- `ajustes` en el JSON sobrescribe valores solo para un tamaño (por id: `historia`, `horizontal`…). Los logos van en una lista posicional (`{}` = sin cambios).
+- El panel solo cambia texto, cita, versión y colores. Los colores que el usuario cambia se guardan como "sobrescrituras" en `localStorage` (`occ-aviva26-v1`); si editas colores o texto del JSON y no ves el cambio, pulsa "Restablecer diseño original".
+- El logo inferior se puede elegir en el panel (`estado.logoInferior`, sobrescribe el `id` del segundo logo del JSON); el superior solo se cambia en el JSON.
+- Para cambiar un logo por el de Aviva: agrega el PNG (máscara blanca, capas `-a`/`-b`) con `scripts/preparar-recursos.py` y cambia el `id` en el JSON.
+- `VistaPrevia` y `exportar` son compartidos: reciben una función `dibujar(canvas, W, H, tamanoId)`.
+
 ## Agregar una herramienta nueva
 
 1. Crea `src/paginas/NombreHerramienta.tsx` usando `<Barra />`.
-2. Agrega su ruta en `src/App.tsx`, su enlace en `componentes/Barra.tsx` y su tarjeta en `paginas/Portada.tsx`.
+2. Reutiliza `componentes/VistaPrevia` pasándole tu función de dibujo. Agrega su ruta en `src/App.tsx`, su enlace en `componentes/Barra.tsx` y su tarjeta en `paginas/Portada.tsx`.
 3. Si comparte lógica de dibujo (recoloreo, texto, logo), extráela a `src/lib/` en lugar de copiarla.
 
 ## Recursos de marca

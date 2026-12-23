@@ -1,8 +1,10 @@
 import { RECURSOS } from '../../datos/recursos';
 import * as paleta from '../paleta';
-import { imagen, rutasElemento, rutasLogo, rutasPatron, RUTA_BANDERIN, tenido } from './imagenes';
-import type { Elemento, Estado } from './tipos';
-import { barajar, igual, rngDe } from './utiles';
+import { imagen, rutasElemento, rutasLogo, rutasPatron, RUTA_BANDERIN, tenido } from '../imagenes';
+import type { Elemento } from '../tipos';
+import type { Estado } from './tipos';
+import { envolver } from '../texto';
+import { barajar, igual, rngDe } from '../utiles';
 
 // Ancho base de cada logo, como fracción del lado corto del diseño
 const LOGO_ANCHO: Record<string, number> = {
@@ -142,23 +144,6 @@ function dibujarFranja(ctx: CanvasRenderingContext2D, estado: Estado, W: number,
     for (const c of capas) ctx.drawImage(c!, x0 + i * tw - 0.5, y, tw + 1, alto);
   }
   ctx.restore();
-}
-
-/** Parte un texto en líneas que quepan en `ancho` píxeles. */
-function envolver(ctx: CanvasRenderingContext2D, texto: string, ancho: number): string[] {
-  const lineas: string[] = [];
-  for (const parrafo of texto.split(/\n/)) {
-    const palabras = parrafo.split(/\s+/).filter(Boolean);
-    if (!palabras.length) { lineas.push(''); continue; }
-    let linea = palabras[0];
-    for (let i = 1; i < palabras.length; i++) {
-      const prueba = `${linea} ${palabras[i]}`;
-      if (ctx.measureText(prueba).width <= ancho) linea = prueba;
-      else { lineas.push(linea); linea = palabras[i]; }
-    }
-    lineas.push(linea);
-  }
-  return lineas;
 }
 
 /**

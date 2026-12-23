@@ -1,0 +1,56 @@
+{
+  "_ayuda": [
+    "Este archivo define el diseño base de la herramienta Aviva 26. Edítalo, guarda, y la vista previa se actualiza sola.",
+    "x, y, ancho y alto son porcentajes del lienzo: x y ancho se miden sobre el ANCHO de la pieza, y y alto sobre el ALTO. 0 = borde izquierdo/superior, 100 = borde derecho/inferior.",
+    "anclaX (izquierda | centro | derecha) y anclaY (arriba | centro | abajo) dicen qué punto del elemento se coloca en x, y. Ejemplo: anclaX 'centro' + x 50 deja el elemento centrado.",
+    "En bloqueTexto: tamano es el tamaño de la letra en % del ancho de la pieza (si el texto no cabe en el bloque, se achica solo). alineacion es la del texto; alineacionVertical es dónde queda el texto dentro del bloque (arriba | centro | abajo).",
+    "En bloqueCita: tamano es el tamaño de la cita en % del ancho; separacion es el espacio entre el versículo y la cita, como fracción del tamaño de la letra del versículo.",
+    "ajustes: cambios solo para un tamaño (ig-cuadrado, ig-vertical, historia, horizontal, panoramico). En 'logos' va una lista con un objeto por logo, en el mismo orden; usa {} para no cambiar ese logo. Solo escribe lo que cambia."
+  ],
+
+  "texto": "No temáis, porque he aquí os doy nuevas de gran gozo, que será para todo el pueblo; que os ha nacido hoy en la ciudad de David, un Salvador, que es Cristo el Señor.",
+  "cita": "Lucas 2:10-11",
+  "version": "RVR1960",
+
+  "colores": {
+    "fondo": "#20335F",
+    "colorTexto": "#FFFFFF",
+    "colorCita": "#DFAC44",
+    "logoPrincipal": "#FFFFFF",
+    "logoAcento": "#DFAC44"
+  },
+
+  "logos": [
+    { "nombre": "Logo superior", "id": "occidente", "x": 50, "y": 7, "ancho": 36, "anclaX": "centro", "anclaY": "arriba" },
+    { "nombre": "Logo inferior", "id": "occidente", "x": 10, "y": 93, "ancho": 24, "anclaX": "izquierda", "anclaY": "abajo" }
+  ],
+
+  "bloqueTexto": {
+    "x": 50, "y": 50, "ancho": 80, "alto": 44,
+    "anclaX": "centro", "anclaY": "centro",
+    "alineacion": "centro", "alineacionVertical": "centro",
+    "tamano": 5.2, "interlineado": 1.13
+  },
+
+  "bloqueCita": { "tamano": 2.4, "separacion": 0.75 },
+
+  "ajustes": {
+    "ig-cuadrado": {},
+    "ig-vertical": {},
+    "historia": {
+      "logos": [{ "y": 10 }, { "y": 88 }],
+      "bloqueTexto": { "alto": 40, "tamano": 6.2 },
+      "bloqueCita": { "tamano": 3 }
+    },
+    "horizontal": {
+      "logos": [{ "ancho": 26 }, { "ancho": 16 }],
+      "bloqueTexto": { "ancho": 84, "alto": 40, "tamano": 4.4 },
+      "bloqueCita": { "tamano": 2.1 }
+    },
+    "panoramico": {
+      "logos": [{ "ancho": 26 }, { "ancho": 16 }],
+      "bloqueTexto": { "ancho": 84, "alto": 40, "tamano": 4.4 },
+      "bloqueCita": { "tamano": 2.1 }
+    }
+  }
+}

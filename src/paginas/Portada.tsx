@@ -50,6 +50,22 @@ export default function Portada() {
           </div>
         </Link>
 
+        <Link
+          to="/aviva26"
+          className="flex flex-col overflow-hidden rounded-[14px] bg-white no-underline shadow-[0_6px_24px_rgba(32,51,95,.12)] transition hover:-translate-y-[3px] hover:shadow-[0_12px_32px_rgba(32,51,95,.18)]"
+        >
+          <div className="flex aspect-[16/10] w-full items-center justify-center bg-azul p-10">
+            <img src={`${BASE_ASSETS}logos/occidente-a.png`} alt="" className="w-3/5" />
+          </div>
+          <div className="px-5 pb-[22px] pt-[18px]">
+            <Etiqueta>Disponible</Etiqueta>
+            <h2 className="mb-1.5 text-[21px]">Aviva 26</h2>
+            <p className="text-[15px] leading-snug text-gris">
+              Posts para Aviva 26 con dos logos y posiciones fijas, definidas en un archivo que se puede editar.
+            </p>
+          </div>
+        </Link>
+
         <div className="flex flex-col overflow-hidden rounded-[14px] bg-white opacity-65 shadow-[0_6px_24px_rgba(32,51,95,.12)]">
           <div className="aspect-[16/10] w-full bg-[repeating-linear-gradient(45deg,#e9ecf4_0_12px,#f2f4f9_12px_24px)]" />
           <div className="px-5 pb-[22px] pt-[18px]">
