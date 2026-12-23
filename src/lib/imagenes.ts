@@ -11,6 +11,7 @@ export function rutasPatron(p: Patron): string[] {
   return [`elementos/patron-${p.id}-a.png`];
 }
 export function rutasLogo(l: Logo): string[] {
+  if (l.capas === 0) return [`logos/${l.id}.png`];
   return l.capas === 2 ? [`logos/${l.id}-a.png`, `logos/${l.id}-b.png`] : [`logos/${l.id}-a.png`];
 }
 export const RUTA_BANDERIN = 'elementos/banderin-a.png';
@@ -19,7 +20,7 @@ export const RUTA_BANDERIN = 'elementos/banderin-a.png';
 const imagenes = new Map<string, HTMLImageElement>();
 const cargando = new Map<string, Promise<void>>();
 
-function cargarImagen(ruta: string): Promise<void> {
+export function cargarImagen(ruta: string): Promise<void> {
   const previa = cargando.get(ruta);
   if (previa) return previa;
   const promesa = new Promise<void>((ok) => {

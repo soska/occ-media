@@ -33,7 +33,9 @@ export interface Patron {
 export interface Logo {
   id: string;
   nombre: string;
-  capas: 1 | 2;
+  capas: 0 | 1 | 2; // 0 = imagen a todo color, sin recolorear
+  /** Fondo para la miniatura en el panel (solo logos a todo color que no se ven sobre el fondo del diseño) */
+  fondoMiniatura?: string;
   w: number;
   h: number;
 }

@@ -73,7 +73,8 @@ export interface Estado {
   version: string;
   /** Solo los colores que la persona cambió; el resto sale del JSON */
   colores: Partial<Colores>;
-  /** Logo inferior elegido en el panel; null = el que diga aviva26.json */
+  /** Logos elegidos en el panel; null = el que diga aviva26.json */
+  logoSuperior: string | null;
   logoInferior: string | null;
   tamano: string;
   formato: 'png' | 'jpg';

@@ -59,8 +59,9 @@ scripts/preparar-recursos.py     Genera los archivos marcados GENERADO desde el 
 - **El diseño base está en `src/datos/aviva26.json`**, en porcentajes del lienzo (`x`, `ancho` sobre el ancho; `y`, `alto` sobre el alto) con puntos de ancla (`anclaX`, `anclaY`). El archivo tiene un campo `_ayuda` que explica cada valor. Para mover algo, se edita ese JSON, no el código.
 - `ajustes` en el JSON sobrescribe valores solo para un tamaño (por id: `historia`, `horizontal`…). Los logos van en una lista posicional (`{}` = sin cambios).
 - El panel solo cambia texto, cita, versión y colores. Los colores que el usuario cambia se guardan como "sobrescrituras" en `localStorage` (`occ-aviva26-v1`); si editas colores o texto del JSON y no ves el cambio, pulsa "Restablecer diseño original".
-- El logo inferior se puede elegir en el panel (`estado.logoInferior`, sobrescribe el `id` del segundo logo del JSON); el superior solo se cambia en el JSON.
-- Para cambiar un logo por el de Aviva: agrega el PNG (máscara blanca, capas `-a`/`-b`) con `scripts/preparar-recursos.py` y cambia el `id` en el JSON.
+- Los dos logos se eligen en el panel (`estado.logoSuperior` / `estado.logoInferior`); si no se elige, vale el `id` del JSON (el primero de la lista es el superior, el segundo el inferior).
+- Hay logos propios de Aviva (`LOGOS_AVIVA` en `src/datos/aviva26.ts`): `aviva-blanco` y `aviva-azul`, PNG a todo color en `public/assets/logos/` (`capas: 0`, no se recolorean; se dibujan con la proporción real de la imagen). Los demás salen de `recursos.json`.
+- Para agregar otro logo de Aviva: copia el PNG a `public/assets/logos/` y añádelo a `LOGOS_AVIVA`.
 - `VistaPrevia` y `exportar` son compartidos: reciben una función `dibujar(canvas, W, H, tamanoId)`.
 
 ## Agregar una herramienta nueva

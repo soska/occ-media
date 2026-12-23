@@ -8,6 +8,7 @@ export const PREDETERMINADO: Estado = {
   cita: DISENO.cita,
   version: DISENO.version,
   colores: {},
+  logoSuperior: null,
   logoInferior: null,
   tamano: 'ig-cuadrado',
   formato: 'png',

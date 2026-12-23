@@ -1,6 +1,5 @@
-import { coloresDe, disenoPara } from '../../datos/aviva26';
-import { RECURSOS } from '../../datos/recursos';
-import { rutasLogo, tenido } from '../imagenes';
+import { buscarLogo, coloresDe, disenoPara } from '../../datos/aviva26';
+import { imagen, rutasLogo, tenido } from '../imagenes';
 import { envolver } from '../texto';
 import type { AnclaX, AnclaY, Estado } from './tipos';
 
@@ -24,13 +23,18 @@ export function dibujar(estado: Estado, canvas: HTMLCanvasElement, W: number, H:
 
   // Logos
   for (const l of diseno.logos) {
-    const logo = RECURSOS.logos.find((r) => r.id === l.id);
+    const logo = buscarLogo(l.id);
     if (!logo) { console.warn(`aviva26.json: no existe el logo "${l.id}"`); continue; }
+    const rutas = rutasLogo(logo);
+    // Los logos a todo color (capas 0) se dibujan tal cual, con la proporción real de su imagen
+    const completo = logo.capas === 0 ? imagen(rutas[0]) : null;
+    if (logo.capas === 0 && !completo) continue;
+    const proporcion = completo ? completo.naturalHeight / completo.naturalWidth : logo.h / logo.w;
     const lw = (W * l.ancho) / 100;
-    const lh = lw * (logo.h / logo.w);
+    const lh = lw * proporcion;
     const x = (W * l.x) / 100 - desplazamientoX(l.anclaX, lw);
     const y = (H * l.y) / 100 - desplazamientoY(l.anclaY, lh);
-    const rutas = rutasLogo(logo);
+    if (completo) { ctx.drawImage(completo, x, y, lw, lh); continue; }
     const a = tenido(rutas[0], colores.logoPrincipal);
     if (a) ctx.drawImage(a, x, y, lw, lh);
     if (rutas[1]) {

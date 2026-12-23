@@ -21,7 +21,7 @@
   },
 
   "logos": [
-    { "nombre": "Logo superior", "id": "occidente", "x": 50, "y": 7, "ancho": 36, "anclaX": "centro", "anclaY": "arriba" },
+    { "nombre": "Logo superior", "id": "aviva-blanco", "x": 50, "y": 5, "ancho": 40, "anclaX": "centro", "anclaY": "arriba" },
     { "nombre": "Logo inferior", "id": "occidente", "x": 10, "y": 93, "ancho": 24, "anclaX": "izquierda", "anclaY": "abajo" }
   ],
 
